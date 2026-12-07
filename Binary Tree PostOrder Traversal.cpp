@@ -29,3 +29,31 @@ public:
 };
 
 //method 2: stack
+class Solution {
+public:
+    vector<int> postorderTraversal(TreeNode* root) {
+        vector<int> result;
+        if(root==nullptr){
+            return result;
+        }
+        stack<TreeNode*> st;
+        TreeNode* curr=root;
+        TreeNode* lastVisited=nullptr;
+        while(curr!=nullptr || !st.empty()){
+            if(curr!=nullptr){
+                st.push(curr);
+                curr=curr->left;
+            }else{
+                TreeNode* topnode=st.top();
+                if(topnode->right!=nullptr && lastVisited!=topnode->right){
+                    curr=topnode->right;
+                }else{
+                    result.push_back(topnode->val);
+                    lastVisited=topnode;
+                    st.pop();
+                }
+            }
+        }
+        return result;
+    }
+};
